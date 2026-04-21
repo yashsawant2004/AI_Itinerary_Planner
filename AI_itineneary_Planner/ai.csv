@@ -1,0 +1,35 @@
+Destination Name,Type,Opening Hours,Entry Fee (INR),Avg Time (Hours),Category,Nearby Attractions,Best Time to Visit,Transportation Options
+Gateway of India,Historical Site,null,0,1,Must-visit,"Colaba, Taj Mahal Palace",November to March,Taxi|Bus|Train
+Marine Drive,Scenic Spot,null,0,2,Popular,Chowpatty Beach,Evening,Taxi|Bus|Train
+Chhatrapati Shivaji Terminus,Historical Site,null,0,0.5,Must-visit,Crawford Market,Anytime,Taxi|Bus|Train
+Elephanta Caves,Cultural Site,09:00 AM - 05:00 PM,40,3,Offbeat,Gateway of India,November to March,Ferry|Taxi
+Haji Ali Dargah,Religious Site,06:00 AM - 10:00 PM,0,1,Must-visit,Worli Sea Face,Evening,Taxi|Bus|Train
+Bandra-Worli Sea Link,Architectural,null,0,0.5,Popular,Worli Sea Face,Evening|Night,Taxi|Bus|Car
+Juhu Beach,Beach,null,0,2,Popular,ISKCON Temple,Evening|Weekend,Taxi|Bus|Train
+Sanjay Gandhi National Park,Nature Park,07:30 AM - 06:30 PM,65,4,Offbeat,Kanheri Caves,Morning,Taxi|Bus|Train
+Nehru Planetarium,Educational,11:00 AM - 05:00 PM,100,1.5,Offbeat,Nehru Science Centre,Afternoon,Taxi|Bus|Train
+Chhatrapati Shivaji Maharaj Vastu Sangrahalaya,Museum,10:15 AM - 06:00 PM,85,2,Must-visit,Gateway of India,Morning|Afternoon,Taxi|Bus|Train
+Colaba Causeway,Shopping Street,11:00 AM - 09:00 PM,0,2,Popular,Gateway of India,Evening|Afternoon,Taxi|Bus|Train
+Siddhivinayak Temple,Religious Site,05:30 AM - 09:50 PM,0,1,Must-visit,Shivaji Park,Early Morning,Taxi|Bus|Train
+Worli Sea Face,Scenic Spot,null,0,1,Popular,Bandra-Worli Sea Link,Evening,Taxi|Bus|Train
+Mahalaxmi Temple,Religious Site,06:00 AM - 10:00 PM,0,1,Must-visit,Haji Ali Dargah,Morning,Taxi|Bus|Train
+Hanging Gardens,Park/Garden,05:00 AM - 09:00 PM,0,1.5,Offbeat,Kamala Nehru Park,Morning|Evening,Taxi|Bus|Train
+Taraporewala Aquarium,Educational,10:00 AM - 08:00 PM,60,1,Offbeat,Marine Drive,Afternoon,Taxi|Bus|Train
+Film City,Entertainment,10:00 AM - 05:00 PM,600,3,Offbeat,Sanjay Gandhi National Park,Morning,Taxi|Bus|Train
+Kamala Nehru Park,Park/Garden,05:00 AM - 09:00 PM,0,1,Offbeat,Hanging Gardens,Morning|Evening,Taxi|Bus|Train
+Global Vipassana Pagoda,Religious Site,09:00 AM - 06:30 PM,0,2,Offbeat,EsselWorld|Gorai Beach,Afternoon,Taxi|Ferry
+EsselWorld,Amusement Park,10:00 AM - 07:00 PM,290,6,Popular,Water Kingdom|Gorai Beach,Weekend,Taxi|Ferry
+Water Kingdom,Water Park,10:00 AM - 06:00 PM,300,4,Popular,EsselWorld|Gorai Beach,Weekend,Taxi|Ferry
+ISKCON Temple,Religious Site,04:30 AM - 09:00 PM,0,1,Popular,Juhu Beach,Morning|Evening,Taxi|Bus|Train
+Nehru Science Centre,Educational,09:30 AM - 05:30 PM,70,2,Offbeat,Nehru Planetarium,Afternoon,Taxi|Bus|Train
+Chor Bazaar,Shopping Street,11:00 AM - 07:30 PM,0,2,Offbeat,Bhendi Bazaar,Afternoon,Taxi|Bus|Train
+Crawford Market,Market,11:00 AM - 08:00 PM,0,2,Popular,Chhatrapati Shivaji Terminus,Afternoon,Taxi|Bus|Train
+Mani Bhavan,Gandhi Museum,09:30 AM - 06:00 PM,10,1,Must-visit,Hanging Gardens,Morning,Taxi|Bus|Train
+Prithvi Theatre,Theater,01:00 PM - 09:00 PM,150,2,Offbeat,Juhu Beach,Evening,Taxi|Bus|Train
+Sewri Fort,Historical Site,07:00 AM - 06:00 PM,0,1,Offbeat,Sewri Jetty,Morning,Taxi|Bus|Train
+Jehangir Art Gallery,Art Gallery,11:00 AM - 07:00 PM,0,1,Offbeat,Chhatrapati Shivaji Maharaj Vastu Sangrahalaya,Afternoon,Taxi|Bus|Train
+Veermata Jijabai Bhosale Udyan,Zoo,09:00 AM - 06:00 PM,20,2,Popular,Chhatrapati Shivaji Terminus,Morning,Taxi|Bus|Train
+Phoenix Marketcity,Shopping Mall,11:00 AM - 09:00 PM,0,2,Popular,Kidzania Mumbai,Afternoon,Taxi|Bus|Train
+Powai Lake,Nature Spot,null,0,1,Offbeat,Hiranandani Gardens,Evening,Taxi|Bus|Train
+Wonders Park,Amusement Park,06:00 AM - 08:00 PM,35,3,Offbeat,Nerul Lake,Morning,Taxi|Bus|Train
+Dadar Shivaji Park,Public Park,null,0,1,Popular,Siddhivinayak Temple,Morning,Taxi|Bus|Train

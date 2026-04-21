@@ -1,0 +1,331 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Your Itinerary Plan</title>-->
+<!--    <link rel="stylesheet" href="/static/style2.css">-->
+<!--</head>-->
+<!--<body>-->
+<!--    <div class="big-container">-->
+<!--        <div class="itinerary-container">-->
+<!--            <h1>Your Itinerary for {{ destination }}</h1>-->
+<!--            <p id="summary">Here is your personalized travel plan for {{ days }} days:</p>-->
+<!--            <div id="itinerary">-->
+<!--                <ul>-->
+<!--                    {% for day in itinerary.split('\n\n') %}-->
+<!--                        <li>{{ day.strip().replace("\n", "<br>") | safe }}</li>-->
+<!--                    {% endfor %}-->
+<!--                </ul>-->
+<!--            </div>-->
+<!--            <button onclick="window.location.href='/'" class="btn">Go Back</button>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Itinerary for {{ destination }} | AI Itinerary Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .big-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .itinerary-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .itinerary-header {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .itinerary-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .itinerary-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .days-counter {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .itinerary-content {
+            padding: 30px;
+        }
+
+        .summary {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary h2 {
+            color: #4A00E0;
+            margin-bottom: 10px;
+        }
+
+        .days-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .day-header {
+            background: linear-gradient(to right, #8E2DE2, #4A00E0);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .day-content {
+            padding: 20px;
+        }
+
+        .activities {
+            list-style-type: none;
+        }
+
+        .activity {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity i {
+            color: #8E2DE2;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .activity-text {
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(to right, #4A00E0, #8E2DE2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(142, 45, 226, 0.3);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(142, 45, 226, 0.4);
+        }
+
+        .secondary-btn {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .secondary-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .itinerary-header h1 {
+                font-size: 26px;
+            }
+
+            .itinerary-content {
+                padding: 20px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .header-bar {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="big-container">
+        <div class="header-bar">
+            <div class="logo">AI Itinerary Planner</div>
+            <a href="/" class="btn">
+                <i class="fas fa-arrow-left"></i> Back to Planner
+            </a>
+        </div>
+
+        <div class="itinerary-container">
+            <div class="itinerary-header">
+                <h1>Your Itinerary for {{ destination }}</h1>
+                <p>Your personalized travel plan is ready!</p>
+                <div class="days-counter">{{ days }} days adventure</div>
+            </div>
+
+            <div class="itinerary-content">
+                <div class="summary">
+                    <h2>Travel Summary</h2>
+                    <p>Here is your personalized travel plan for {{ days }} days in {{ destination }}:</p>
+                </div>
+
+                <div class="days-container">
+                    {% for day in itinerary.split('\n\n') %}
+                    <div class="day-card">
+                        <div class="day-header">
+                            <i class="fas fa-calendar-day"></i>
+                            <h3>{{ day.split(':')[0] if ':' in day else 'Day ' + loop.index|string }}</h3>
+                        </div>
+                        <div class="day-content">
+                            <ul class="activities">
+                                {% for line in day.split('\n') %}
+                                    {% if line.strip() and not line.startswith('Day') %}
+                                    <li class="activity">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div class="activity-text">{{ line.strip().replace('- ', '') }}</div>
+                                    </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary-btn" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print Itinerary
+                    </button>
+                    <a href="/" class="action-btn secondary-btn">
+                        <i class="fas fa-plus"></i> Plan Another Trip
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

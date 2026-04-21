@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Itinerary Planner | Plan Your Perfect Trip</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-container h2 {
+            color: #1a2a6c;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #1a2a6c;
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .result-container {
+            padding: 40px;
+            display: none;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .result-header h2 {
+            color: #1a2a6c;
+            font-size: 2rem;
+        }
+
+        .days-counter {
+            background: #1a2a6c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+
+        .itinerary-days {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border-top: 5px solid #fdbb2d;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .day-title {
+            font-size: 1.5rem;
+            color: #1a2a6c;
+            font-weight: 700;
+        }
+
+        .day-number {
+            background: #fdbb2d;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .activities {
+            list-style-type: none;
+        }
+
+        .activity {
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity i {
+            color: #1a2a6c;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .back-btn {
+            background: #fdbb2d;
+            color: #333;
+            margin-top: 30px;
+        }
+
+        .back-btn:hover {
+            background: #e6a81f;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 5px solid #1a2a6c;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+            color: #1a2a6c;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .form-container, .result-container {
+                padding: 25px;
+            }
+
+            .itinerary-days {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Itinerary Planner</h1>
+            <p>Plan your perfect trip with a customized itinerary powered by AI</p>
+        </div>
+
+        <div class="card form-container" id="form-section">
+            <h2>Create Your Travel Plan</h2>
+            <form id="itinerary-form">
+                <div class="form-group">
+                    <label for="destination"><i class="fas fa-map-marker-alt"></i> Enter Destination</label>
+                    <input type="text" id="destination" name="destination" placeholder="e.g., Mumbai, Paris, Tokyo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="days"><i class="fas fa-calendar-alt"></i> Number of Days</label>
+                    <input type="number" id="days" name="days" min="1" max="14" placeholder="1-14 days" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="travel-style"><i class="fas fa-user"></i> Travel Style</label>
+                    <select id="travel-style" name="travel-style">
+                        <option value="relaxed">Relaxed & Leisurely</option>
+                        <option value="balanced" selected>Balanced</option>
+                        <option value="adventurous">Adventurous & Active</option>
+                        <option value="cultural">Cultural & Historical</option>
+                        <option value="food">Food & Culinary</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" id="submit-btn">
+                    <i class="fas fa-route"></i> Generate Itinerary
+                </button>
+            </form>
+        </div>
+
+        <div class="loading" id="loading-section">
+            <div class="spinner"></div>
+            <h3>Creating your personalized itinerary...</h3>
+            <p>Our AI is crafting the perfect travel plan for you</p>
+        </div>
+
+        <div class="card result-container" id="result-section">
+            <div class="result-header">
+                <h2 id="result-title">Your Itinerary for <span id="result-destination">Mumbai</span></h2>
+                <div class="days-counter" id="result-days">5 Days</div>
+            </div>
+
+            <p id="summary">Here is your personalized travel plan for 5 days:</p>
+
+            <div class="itinerary-days" id="itinerary-days">
+                <!-- Days will be inserted here by JavaScript -->
+            </div>
+
+            <button class="btn back-btn" id="back-btn">
+                <i class="fas fa-arrow-left"></i> Plan Another Trip
+            </button>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-brain"></i>
+                <h3>AI-Powered</h3>
+                <p>Smart itinerary generation using advanced AI</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Personalized</h3>
+                <p>Custom plans based on your preferences</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-globe-americas"></i>
+                <h3>Global Destinations</h3>
+                <p>Plan trips to any destination worldwide</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('itinerary-form');
+            const formSection = document.getElementById('form-section');
+            const loadingSection = document.getElementById('loading-section');
+            const resultSection = document.getElementById('result-section');
+            const backBtn = document.getElementById('back-btn');
+            const resultTitle = document.getElementById('result-title');
+            const resultDestination = document.getElementById('result-destination');
+            const resultDays = document.getElementById('result-days');
+            const summary = document.getElementById('summary');
+            const itineraryDays = document.getElementById('itinerary-days');
+
+            // Sample itinerary data for demonstration
+            const sampleItinerary = [
+                {
+                    day: 1,
+                    activities: [
+                        "Visit the Chhatrapati Shivaji Terminus (CST) railway station, a UNESCO World Heritage Site",
+                        "Explore the vibrant street food market at Crawford Market",
+                        "Try local delicacies like vada pav and pani puri"
+                    ]
+                },
+                {
+                    day: 2,
+                    activities: [
+                        "Take a ferry to Elephanta Caves, ancient Hindu caves with stunning carvings",
+                        "Visit Juhu Beach, one of Mumbai's most popular beaches",
+                        "Enjoy sunset views and local street food"
+                    ]
+                },
+                {
+                    day: 3,
+                    activities: [
+                        "Explore the Gateway of India and Taj Mahal Palace Hotel",
+                        "Take a walk through Colaba Causeway for shopping",
+                        "Visit the Prince of Wales Museum"
+                    ]
+                },
+                {
+                    day: 4,
+                    activities: [
+                        "Experience the Dabbawala lunch delivery system",
+                        "Visit Haji Ali Dargah, a beautiful mosque on the sea",
+                        "Explore Bandra-Worli Sea Link and Bandra neighborhood"
+                    ]
+                },
+                {
+                    day: 5,
+                    activities: [
+                        "Discover Sanjay Gandhi National Park",
+                        "Visit Film City for a Bollywood experience",
+                        "Enjoy a farewell dinner at a rooftop restaurant"
+                    ]
+                }
+            ];
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const destination = document.getElementById('destination').value;
+                const days = document.getElementById('days').value;
+                const travelStyle = document.getElementById('travel-style').value;
+
+                // Show loading screen
+                formSection.style.display = 'none';
+                loadingSection.style.display = 'block';
+                resultSection.style.display = 'none';
+
+                // Simulate API call delay
+                setTimeout(function() {
+                    // Update result section with form data
+                    resultDestination.textContent = destination;
+                    resultDays.textContent = days + ' Day' + (days > 1 ? 's' : '');
+                    summary.textContent = `Here is your personalized ${travelStyle} travel plan for ${days} days:`;
+
+                    // Generate itinerary days
+                    itineraryDays.innerHTML = '';
+
+                    for (let i = 0; i < days; i++) {
+                        const dayData = sampleItinerary[i] || {
+                            day: i + 1,
+                            activities: [
+                                "Explore local attractions and landmarks",
+                                "Experience the local culture and cuisine",
+                                "Visit popular tourist spots in the area"
+                            ]
+                        };
+
+                        const dayElement = document.createElement('div');
+                        dayElement.className = 'day-card';
+                        dayElement.innerHTML = `
+                            <div class="day-header">
+                                <div class="day-title">Day ${dayData.day}</div>
+                                <div class="day-number">${dayData.day}</div>
+                            </div>
+                            <ul class="activities">
+                                ${dayData.activities.map(activity => `
+                                    <li class="activity">
+                                        <i class="fas fa-map-pin"></i>
+                                        <span>${activity}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        `;
+
+                        itineraryDays.appendChild(dayElement);
+                    }
+
+                    // Show result section
+                    loadingSection.style.display = 'none';
+                    resultSection.style.display = 'block';
+                }, 2000);
+            });
+
+            backBtn.addEventListener('click', function() {
+                resultSection.style.display = 'none';
+                formSection.style.display = 'block';
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
